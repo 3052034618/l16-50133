@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #4A4E5A;
+  background-color: #FAF8F5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #FAF8F5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-library-ink-green text-white px-5 py-2.5 rounded-lg font-medium
+           hover:bg-library-deep-green hover:shadow-md hover:-translate-y-0.5
+           transition-all duration-200 focus:outline-none focus:ring-2
+           focus:ring-library-forest-green focus:ring-offset-2 disabled:opacity-50
+           disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-library-ink-green border-2 border-library-ink-green
+           px-5 py-2 rounded-lg font-medium hover:bg-library-ink-green hover:text-white
+           hover:-translate-y-0.5 transition-all duration-200 focus:outline-none
+           focus:ring-2 focus:ring-library-ink-green focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply bg-library-warm-gold text-white px-5 py-2.5 rounded-lg font-medium
+           hover:bg-library-soft-gold hover:shadow-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-library-warm-gold focus:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply bg-library-danger-red text-white px-5 py-2.5 rounded-lg font-medium
+           hover:bg-red-600 hover:shadow-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-library-danger-red focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply text-library-slate hover:text-library-ink-green hover:bg-library-pale-green/30
+           px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg bg-white
+           focus:border-library-forest-green focus:ring-0 focus:outline-none
+           transition-colors duration-200 placeholder:text-gray-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-card border border-gray-100
+           hover:shadow-card-hover transition-shadow duration-300;
+  }
+
+  .card-hover {
+    @apply bg-white rounded-xl shadow-card border border-gray-100
+           hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-library-pale-green text-library-deep-green;
+  }
+
+  .badge-red {
+    @apply badge bg-red-100 text-library-danger-red;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-100 text-library-warning-amber;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600
+           hover:bg-library-pale-green/40 hover:text-library-ink-green
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply sidebar-item bg-library-ink-green text-white hover:bg-library-deep-green
+           hover:text-white shadow-md;
+  }
+
+  .table-header {
+    @apply bg-library-cream text-library-slate text-sm font-semibold
+           px-4 py-3 text-left border-b-2 border-library-pale-green/50;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm text-library-slate border-b border-gray-100;
+  }
+
+  .stat-card {
+    @apply card p-5 cursor-pointer hover:shadow-card-hover transition-all duration-300;
+  }
+
+  .page-container {
+    @apply min-h-screen bg-library-ivory;
+  }
+
+  .section-title {
+    @apply font-song text-2xl font-bold text-library-ink-green mb-4;
+  }
+
+  .grain-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: soft-light;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F1E8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B7E4C7;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #52B788;
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
